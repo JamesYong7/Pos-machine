@@ -41,9 +41,8 @@ public class PosMachine {
 
     public static String generateSingeItemReceipt(HashMap<String,Integer> barMapWithAmount, String item){
         Item thisItem = findItemFromList(ItemsLoader.loadAllItems(), item);
-        String result = "Name: "+ thisItem.getName() + ", Quantity: " + barMapWithAmount.get(item) + ", Unit price: " + thisItem.getPrice()  +
+        return "Name: "+ thisItem.getName() + ", Quantity: " + barMapWithAmount.get(item) + ", Unit price: " + thisItem.getPrice()  +
                 " (yuan), Subtotal: " + thisItem.getPrice()*barMapWithAmount.get(item)  + " (yuan)";
-        return result;
     }
 
     public static int getSingleItemSubTotalPrice(HashMap<String,Integer> barMapWithAmount, String item){
