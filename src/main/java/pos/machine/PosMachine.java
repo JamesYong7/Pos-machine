@@ -74,9 +74,9 @@ public class PosMachine {
         return receipt.toString();
     }
 
-    public static String printReceipt(List<String> inputList){
+    public static String printReceipt(List<String> inputList) throws Exception {
         if(!checkValidBarcode(inputList)){
-            return "Not a valid barcode list";
+            throw new Exception("Have valid barcode in list, please try again!");
 
         }
         return generateReceipt(inputList);
