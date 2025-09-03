@@ -21,7 +21,7 @@ public class PosMachineTest {
                 "Total: 24 (yuan)\n" +
                 "**********************";
 
-        assertEquals(expected, PosMachine.printReceipt(loadBarcodes()));
+        assertEquals(expected, posMachine.printReceipt(loadBarcodes()));
     }
 
 
