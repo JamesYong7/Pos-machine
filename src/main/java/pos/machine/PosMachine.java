@@ -75,4 +75,11 @@ public class PosMachine {
         return receipt.toString();
     }
 
+    public static String printReceipt(List<String> inputList){
+        if(!checkValidBarcode(inputList)){
+            return "Not a valid barcode list";
+
+        }
+        return generateReceipt(inputList);
+    }
 }
