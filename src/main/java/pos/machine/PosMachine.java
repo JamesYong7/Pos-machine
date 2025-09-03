@@ -59,5 +59,20 @@ public class PosMachine {
         return null;
     }
 
+    public static String generateReceipt(List<String> inputList){
+        HashMap<String,Integer> barMapWithAmount = transferBarListToMap(inputList);
+        StringBuilder receipt = new StringBuilder();
+        int totalPrice = 0;
+        receipt.append("***<store earning no money>Receipt***\n");
+        for(String item: barMapWithAmount.keySet()){
+            receipt.append(generateSingeItemReceipt(barMapWithAmount,item)).append("\n");
+            totalPrice += getSingleItemSubTotalPrice(barMapWithAmount,item);
+        }
+
+        receipt.append("----------------------\n");
+        receipt.append("Total: ").append(totalPrice).append(" (yuan)\n");
+        receipt.append("**********************");
+        return receipt.toString();
+    }
 
 }
